@@ -19,6 +19,6 @@ jobs:
   build:
     uses: iamkaf/multiloader-conventions/.github/workflows/mod-build.yml@1857662711182b0303883bfc297076a11a0ffd4f
     with:
-      max-parallel: 8
+      max-parallel: 20
       common-task: test
       teakit-runner: wrapper
