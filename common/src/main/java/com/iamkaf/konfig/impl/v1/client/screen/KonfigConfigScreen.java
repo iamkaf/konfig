@@ -1,5 +1,6 @@
 package com.iamkaf.konfig.impl.v1.client.screen;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import org.jetbrains.annotations.ApiStatus;
 
 import static com.iamkaf.konfig.impl.v1.client.screen.KonfigScreenSupport.*;
@@ -272,7 +273,7 @@ public final class KonfigConfigScreen extends Screen {
         if (activeDropdown != null && activeDropdown.handleDropdownClick(event)) {
             return true;
         }
-        if (event.button() == 0 && this.handleInfoPanelClick(event.x(), event.y())) {
+        if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && this.handleInfoPanelClick(event.x(), event.y())) {
             return true;
         }
         RegistryTextInputRowHandle activeRegistry = this.coordinator.activeRegistryRow();
@@ -350,7 +351,7 @@ public final class KonfigConfigScreen extends Screen {
         if (activeDropdown != null && activeDropdown.handleDropdownClick(mouseX, mouseY)) {
             return true;
         }
-        if (button == 0 && this.handleInfoPanelClick(mouseX, mouseY)) {
+        if (button == InputConstants.MOUSE_BUTTON_LEFT && this.handleInfoPanelClick(mouseX, mouseY)) {
             return true;
         }
         RegistryTextInputRowHandle activeRegistry = this.coordinator.activeRegistryRow();

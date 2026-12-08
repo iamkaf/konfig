@@ -15,7 +15,6 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.InputType;
 import net.minecraft.client.Minecraft;
 //?}
-//? if >=1.19.4 && <=1.21.8
 import com.mojang.blaze3d.platform.InputConstants;
 
 @ApiStatus.Internal
@@ -81,7 +80,7 @@ public abstract class BaseSliderWidget extends AbstractSliderButton {
     //? if >=1.21.9 {
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-        if (event.button() == 1 && this.isActive() && this.isMouseOver(event.x(), event.y())) {
+        if (event.button() == InputConstants.MOUSE_BUTTON_RIGHT && this.isActive() && this.isMouseOver(event.x(), event.y())) {
             return this.resetToDefault();
         }
         return super.mouseClicked(event, doubleClick);
@@ -89,7 +88,7 @@ public abstract class BaseSliderWidget extends AbstractSliderButton {
     //?} else {
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (button == 1 && this.isActive() && this.isMouseOver(mouseX, mouseY)) {
+        if (button == InputConstants.MOUSE_BUTTON_RIGHT && this.isActive() && this.isMouseOver(mouseX, mouseY)) {
             return this.resetToDefault();
         }
         return super.mouseClicked(mouseX, mouseY, button);

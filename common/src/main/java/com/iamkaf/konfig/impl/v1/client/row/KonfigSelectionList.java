@@ -1,5 +1,6 @@
 package com.iamkaf.konfig.impl.v1.client.row;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import org.jetbrains.annotations.ApiStatus;
 
 import net.minecraft.client.Minecraft;
@@ -294,7 +295,7 @@ public abstract class KonfigSelectionList<E extends KonfigListRow<E>> extends Co
             return true;
         }
         int scrollbarX = this.getScrollbarPosition();
-        return button == 0 && mouseX >= scrollbarX && mouseX < scrollbarX + 6;
+        return button == InputConstants.MOUSE_BUTTON_LEFT && mouseX >= scrollbarX && mouseX < scrollbarX + 6;
     }
 //?}
 

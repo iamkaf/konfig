@@ -93,9 +93,10 @@ async function stepSampleLevel(ctx: TeaKitTestContext, version: string): Promise
     const screen = await scrollToVisibleEntry(ctx, "Sample Level");
     const row = screen.lists().entries().find((entry) => entry.label.includes("Sample Level"));
     if (!row) throw new Error("Missing the Sample Level slider");
-    // KonfigConfigRow right-aligns a control min(200, max(132, width / 2)) wide; clicking its middle picks 5.
+    // KonfigConfigRow right-aligns a control min(200, max(132, width / 2)) wide. Clicking its left quarter picks a value
+    // below the default of 5, so a left click that resets the slider instead of moving it shows up below.
     const controlWidth = Math.min(200, Math.max(132, Math.floor(row.width / 2)));
-    await ctx.client.click({ x: row.x + row.width - controlWidth / 2, y: row.y + row.height / 2, button: 0 });
+    await ctx.client.click({ x: row.x + row.width - (controlWidth * 3) / 4, y: row.y + row.height / 2, button: 0 });
     await ctx.runtime.wait(200);
     if (atLeast(version, "1.19.4")) {
       // From 1.19.4 a focused slider only takes arrows in keyboard-edit mode, which mouse focus turns on and Enter or
@@ -134,6 +135,9 @@ async function stepSampleLevel(ctx: TeaKitTestContext, version: string): Promise
       throw new Error(`Expected one Right and one Left slider step, found ${JSON.stringify(calls)}`);
     }
     const start = Number(right.args?.[0]);
+    if (!(start < 5)) {
+      throw new Error(`Left-clicking the Sample Level slider's left quarter left it at ${start}, not below the default 5`);
+    }
     if (right.args?.[1] !== 1 || right.returned !== start + 1) {
       throw new Error(`Right did not step Sample Level from ${start} to ${start + 1}: ${JSON.stringify(right)}`);
     }
