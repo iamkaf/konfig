@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 See the full changelog at https://github.com/iamkaf/konfig
 
+## 0.11.0
+
+### Changed
+
+- Ported to Minecraft 26.4.
+
+### Fixed
+
+- On Minecraft 26.3, left-clicking a slider no longer resets it, and left clicks work again on the info panel and the list's scrollbar.
+
 ## 0.10.3
 
 ### Fixed
