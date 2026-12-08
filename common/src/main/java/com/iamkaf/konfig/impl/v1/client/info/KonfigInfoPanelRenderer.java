@@ -3,6 +3,7 @@ package com.iamkaf.konfig.impl.v1.client.info;
 import org.jetbrains.annotations.ApiStatus;
 
 import com.iamkaf.konfig.api.v1.ImageOptions;
+import com.iamkaf.konfig.impl.v1.client.KonfigMath;
 import com.iamkaf.konfig.impl.v1.client.render.KonfigRenderContext;
 import com.iamkaf.konfig.impl.v1.client.screen.KonfigScreenSupport;
 import com.iamkaf.konfig.impl.v1.config.model.EntryKind;
@@ -10,7 +11,6 @@ import com.iamkaf.konfig.impl.v1.config.model.InfoPanelItem;
 import net.minecraft.client.gui.Font;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
-import net.minecraft.util.Mth;
 
 import java.util.List;
 
@@ -26,7 +26,7 @@ public final class KonfigInfoPanelRenderer {
         if (screenWidth < 520) {
             return Math.max(120, screenWidth / 3);
         }
-        return Mth.clamp(screenWidth / 3, MIN_WIDTH, MAX_WIDTH);
+        return KonfigMath.clamp(screenWidth / 3, MIN_WIDTH, MAX_WIDTH);
     }
 
     public void render(
@@ -145,7 +145,7 @@ public final class KonfigInfoPanelRenderer {
         int trackRight = right - 4;
         int viewportHeight = Math.max(1, bottom - top);
         int contentHeight = viewportHeight + state.maxScroll();
-        int thumbHeight = Mth.clamp((viewportHeight * viewportHeight) / contentHeight, 18, viewportHeight);
+        int thumbHeight = KonfigMath.clamp((viewportHeight * viewportHeight) / contentHeight, 18, viewportHeight);
         int thumbTop = top + (int) Math.round((viewportHeight - thumbHeight) * (state.scroll() / (double) state.maxScroll()));
         context.fill(trackLeft, top, trackRight, bottom, 0x44000000);
         context.fill(trackLeft, thumbTop, trackRight, thumbTop + thumbHeight, 0xAAFFFFFF);

@@ -4,11 +4,11 @@ import org.jetbrains.annotations.ApiStatus;
 
 import com.iamkaf.konfig.api.v1.ConfigValue;
 import com.iamkaf.konfig.api.v1.fieldset.FieldsetValue;
+import com.iamkaf.konfig.impl.v1.client.KonfigMath;
 import com.iamkaf.konfig.impl.v1.config.model.ColorValueHelper;
 import com.iamkaf.konfig.impl.v1.config.model.ConfigScreenValue;
 import com.iamkaf.konfig.impl.v1.config.model.EntryKind;
 import com.iamkaf.konfig.impl.v1.config.model.StringListValueHelper;
-import net.minecraft.util.Mth;
 
 import java.util.Collections;
 import java.util.List;
@@ -160,7 +160,7 @@ public final class KonfigFieldValues {
         if (span <= 0.0D) {
             return 0.0D;
         }
-        return Mth.clamp((current - min) / span, 0.0D, 1.0D);
+        return KonfigMath.clamp((current - min) / span, 0.0D, 1.0D);
     }
 
     public static int intFromProgress(double progress, int min, int max) {

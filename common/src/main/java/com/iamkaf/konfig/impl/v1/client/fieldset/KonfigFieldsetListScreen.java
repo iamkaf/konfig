@@ -369,7 +369,17 @@ final class KonfigFieldsetListScreen extends Screen {
         return handled;
     }
 
-//? if >=26.1 {
+//? if >=26.4 {
+    @Override
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        KonfigRenderContext context = KonfigRenderContext.of(graphics);
+        context.fill(0, 0, this.width, this.height, 0xC0101010);
+        this.renderedRegistryControl = null;
+        super.extractRenderState(graphics);
+        this.renderChrome(context);
+        this.renderRegistrySuggestions(context, graphics.mouseX(), graphics.mouseY());
+    }
+//?} elif >=26.1 {
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         KonfigRenderContext context = KonfigRenderContext.of(graphics);

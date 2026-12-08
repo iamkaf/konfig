@@ -9,6 +9,7 @@ import static com.iamkaf.konfig.impl.v1.client.render.KonfigUiAdapter.focus;
 import static com.iamkaf.konfig.impl.v1.client.render.KonfigUiAdapter.moveCursorToStart;
 import static com.iamkaf.konfig.impl.v1.client.render.KonfigUiAdapter.place;
 import static com.iamkaf.konfig.impl.v1.client.render.KonfigUiAdapter.setHint;
+import static com.iamkaf.konfig.impl.v1.client.render.KonfigUiAdapter.setVisible;
 import static com.iamkaf.konfig.impl.v1.client.screen.KonfigScreenSupport.text;
 
 import com.iamkaf.konfig.api.v1.fieldset.FieldsetCatalog;
@@ -296,7 +297,7 @@ final class KonfigFieldsetCatalogScreen extends Screen {
                 text("Revert"),
                 ignored -> this.revertActiveDraft()
         ));
-        this.revert.visible = false;
+        setVisible(this.revert, false);
 
         this.addRenderableWidget(button(
                 contentX + contentWidth - 80,
@@ -592,8 +593,8 @@ final class KonfigFieldsetCatalogScreen extends Screen {
 
     private void refreshRevertAction() {
         if (this.revert != null) {
-            this.revert.visible = (this.activeTextField != null && this.activeTextField.hasLocalDraftError())
-                    || (this.session.dirty() && this.pendingSave == null);
+            setVisible(this.revert, (this.activeTextField != null && this.activeTextField.hasLocalDraftError())
+                    || (this.session.dirty() && this.pendingSave == null));
         }
     }
 
@@ -695,7 +696,17 @@ final class KonfigFieldsetCatalogScreen extends Screen {
         return vanilla.getAsBoolean();
     }
 
-//? if >=26.1 {
+//? if >=26.4 {
+    @Override
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        KonfigRenderContext context = KonfigRenderContext.of(graphics);
+        context.fill(0, 0, this.width, this.height, 0xC0101010);
+        this.renderedRegistryField = null;
+        super.extractRenderState(graphics);
+        this.renderChrome(context);
+        this.renderRegistrySuggestions(context, graphics.mouseX(), graphics.mouseY());
+    }
+//?} elif >=26.1 {
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         KonfigRenderContext context = KonfigRenderContext.of(graphics);

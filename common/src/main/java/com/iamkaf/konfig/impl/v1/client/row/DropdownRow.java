@@ -5,6 +5,7 @@ import org.jetbrains.annotations.ApiStatus;
 import static com.iamkaf.konfig.impl.v1.client.screen.KonfigScreenSupport.*;
 import static com.iamkaf.konfig.impl.v1.client.render.KonfigUiAdapter.button;
 
+import com.iamkaf.konfig.impl.v1.client.KonfigMath;
 import com.iamkaf.konfig.impl.v1.client.render.KonfigRenderContext;
 import com.iamkaf.konfig.impl.v1.client.screen.EntryRef;
 import com.iamkaf.konfig.impl.v1.client.screen.KonfigRowHost;
@@ -17,7 +18,6 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 //?}
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 
 import java.util.List;
 import java.util.Locale;
@@ -358,7 +358,7 @@ final class DropdownRow extends KonfigConfigRow implements DropdownRowHandle {
             int trackTop = dropdownY + 2;
             int trackBottom = dropdownY + dropdownHeight - 2;
             int trackHeight = Math.max(1, trackBottom - trackTop);
-            int thumbHeight = Mth.clamp((trackHeight * visibleCount) / options.size(), 10, trackHeight);
+            int thumbHeight = KonfigMath.clamp((trackHeight * visibleCount) / options.size(), 10, trackHeight);
             int thumbTop = trackTop + ((trackHeight - thumbHeight) * this.dropdown.scrollOffset() / this.maxScrollOffset());
             context.fill(dropdownX + dropdownWidth - 4, trackTop, dropdownX + dropdownWidth - 2, trackBottom, 0x44000000);
             context.fill(dropdownX + dropdownWidth - 4, thumbTop, dropdownX + dropdownWidth - 2, thumbTop + thumbHeight, 0xAAFFFFFF);

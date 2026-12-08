@@ -26,7 +26,13 @@ import net.minecraft.client.gui.components.EditBox;
 public abstract class KonfigListRow<E extends KonfigListRow<E>> extends ContainerObjectSelectionList.Entry<E> {
     protected abstract void renderRow(KonfigRenderContext context, int x, int y, int width, int height, int mouseX, int mouseY, boolean hovered, float partialTick);
 
-//? if >=26.1 {
+//? if >=26.4 {
+    @Override
+    public final void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
+        this.renderedContentY = this.getContentY();
+        this.renderRow(KonfigRenderContext.of(graphics), this.getContentX(), this.getContentY(), this.getContentWidth(), this.getContentHeight(), graphics.mouseX(), graphics.mouseY(), hovered, graphics.partialTicks());
+    }
+//?} elif >=26.1 {
     @Override
     public final void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float partialTick) {
         this.renderedContentY = this.getContentY();

@@ -111,7 +111,12 @@ abstract class KonfigConfigRow extends ContainerObjectSelectionList.Entry<Konfig
         this.renderRowContent(context, layout, mouseX, mouseY, hovered, partialTick, tooltipLeft, tooltipTop, tooltipRight, tooltipBottom);
     }
 
-//? if >=26.1 {
+//? if >=26.4 {
+    @Override
+    public void extractContent(GuiGraphicsExtractor guiGraphics, boolean hovered) {
+        this.renderRowContent(KonfigRenderContext.of(guiGraphics), this.getContentX(), this.getContentY(), this.getContentWidth(), this.getContentHeight(), guiGraphics.mouseX(), guiGraphics.mouseY(), hovered, guiGraphics.partialTicks(), this.getX(), this.getY(), this.getX() + this.getWidth(), this.getY() + this.getHeight());
+    }
+//?} elif >=26.1 {
     @Override
     public void extractContent(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean hovered, float partialTick) {
         this.renderRowContent(KonfigRenderContext.of(guiGraphics), this.getContentX(), this.getContentY(), this.getContentWidth(), this.getContentHeight(), mouseX, mouseY, hovered, partialTick, this.getX(), this.getY(), this.getX() + this.getWidth(), this.getY() + this.getHeight());

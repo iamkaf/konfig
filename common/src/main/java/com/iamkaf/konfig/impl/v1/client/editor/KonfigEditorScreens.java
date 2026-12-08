@@ -91,7 +91,15 @@ abstract class KonfigEntryEditorScreen extends Screen {
         return this.host.resetToSessionStart(this.entry);
     }
 
-//? if >=26.1 {
+//? if >=26.4 {
+    protected final KonfigRenderContext renderEditorChrome(GuiGraphicsExtractor guiGraphics) {
+        KonfigRenderContext context = KonfigRenderContext.of(guiGraphics);
+        this.renderEditorBackground(context);
+        super.extractRenderState(guiGraphics);
+        this.renderEditorTitle(context);
+        return context;
+    }
+//?} elif >=26.1 {
     protected final KonfigRenderContext renderEditorChrome(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
         KonfigRenderContext context = KonfigRenderContext.of(guiGraphics);
         this.renderEditorBackground(context);
@@ -191,7 +199,12 @@ final class ColorEditorScreen extends KonfigEntryEditorScreen {
         this.syncWidgetsFromDraft();
     }
 
-//? if >=26.1 {
+//? if >=26.4 {
+    @Override
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        this.renderColorEditorOverlay(this.renderEditorChrome(guiGraphics));
+    }
+//?} elif >=26.1 {
     @Override
     public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
         this.renderColorEditorOverlay(this.renderEditorChrome(guiGraphics, mouseX, mouseY, partialTick));
@@ -421,7 +434,13 @@ final class StringListEditorScreen extends KonfigEntryEditorScreen {
         this.rebuildEditorWidgets();
     }
 
-//? if >=26.1 {
+//? if >=26.4 {
+    @Override
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        this.renderedRegistryRow = null;
+        this.renderStringListEditorOverlay(this.renderEditorChrome(guiGraphics), guiGraphics.mouseX(), guiGraphics.mouseY());
+    }
+//?} elif >=26.1 {
     @Override
     public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
         this.renderedRegistryRow = null;
@@ -605,7 +624,13 @@ final class StringListEditorScreen extends KonfigEntryEditorScreen {
         }
 //?}
 
-//? if >=26.1 {
+//? if >=26.4 {
+        @Override
+        public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics) {
+            this.renderListBackground(KonfigRenderContext.of(guiGraphics), this.getX(), this.getY(), this.getRight(), this.getBottom());
+            super.extractWidgetRenderState(guiGraphics);
+        }
+//?} elif >=26.1 {
         @Override
         public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
             this.renderListBackground(KonfigRenderContext.of(guiGraphics), this.getX(), this.getY(), this.getRight(), this.getBottom());
@@ -778,7 +803,15 @@ final class StringListEditorScreen extends KonfigEntryEditorScreen {
             }
         }
 
-//? if >=26.1 {
+//? if >=26.4 {
+        @Override
+        public void extractContent(GuiGraphicsExtractor guiGraphics, boolean hovered) {
+            int x = this.getContentX();
+            int y = this.getContentY();
+            int width = this.getContentWidth();
+            this.renderListEntryRow(KonfigRenderContext.of(guiGraphics), x, y, width, guiGraphics.mouseX(), guiGraphics.mouseY(), hovered, guiGraphics.partialTicks());
+        }
+//?} elif >=26.1 {
         @Override
         public void extractContent(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean hovered, float partialTick) {
             int x = this.getContentX();

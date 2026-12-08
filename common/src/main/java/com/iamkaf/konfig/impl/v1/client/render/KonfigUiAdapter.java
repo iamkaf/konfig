@@ -142,6 +142,14 @@ public final class KonfigUiAdapter {
         widget.setWidth(width);
     }
 
+    public static void setVisible(AbstractWidget widget, boolean visible) {
+//? if >=26.4 {
+        widget.setVisible(visible);
+//?} else {
+        widget.visible = visible;
+//?}
+    }
+
     public static int y(AbstractWidget widget) {
 //? if >=1.19.3 {
         return widget.getY();
@@ -202,7 +210,11 @@ public final class KonfigUiAdapter {
     }
 
     public static void renderWidget(AbstractWidget widget, GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+//? if >=26.4 {
+        widget.extractRenderState(guiGraphics);
+//?} else {
         widget.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+//?}
     }
 
     public static void drawImage(GuiGraphicsExtractor guiGraphics, String target, int x, int y, int width, int height) {

@@ -2,10 +2,10 @@ package com.iamkaf.konfig.impl.v1.client.info;
 
 import org.jetbrains.annotations.ApiStatus;
 
+import com.iamkaf.konfig.impl.v1.client.KonfigMath;
 import com.iamkaf.konfig.impl.v1.client.screen.EntryRef;
 import com.iamkaf.konfig.impl.v1.client.screen.KonfigScreenSupport;
 import com.iamkaf.konfig.impl.v1.config.model.InfoPanelItem;
-import net.minecraft.util.Mth;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -106,7 +106,7 @@ public final class KonfigInfoPanelState {
     public void updateContent(List<InfoPanelItem> items, int contentHeight, int viewportHeight) {
         this.setRenderedItems(items);
         this.maxScroll = Math.max(0, contentHeight - Math.max(1, viewportHeight));
-        this.scroll = Mth.clamp(this.scroll, 0.0D, (double) this.maxScroll);
+        this.scroll = KonfigMath.clamp(this.scroll, 0.0D, (double) this.maxScroll);
         this.rememberScroll();
     }
 
@@ -122,7 +122,7 @@ public final class KonfigInfoPanelState {
         if (!bounds.containsPanel(mouseX, mouseY) || this.maxScroll <= 0) {
             return false;
         }
-        this.scroll = Mth.clamp(this.scroll - (scrollY * SCROLL_STEP), 0.0D, (double) this.maxScroll);
+        this.scroll = KonfigMath.clamp(this.scroll - (scrollY * SCROLL_STEP), 0.0D, (double) this.maxScroll);
         this.rememberScroll();
         return true;
     }

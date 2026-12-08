@@ -4,6 +4,7 @@ import org.jetbrains.annotations.ApiStatus;
 
 import static com.iamkaf.konfig.impl.v1.client.screen.KonfigScreenSupport.*;
 import static com.iamkaf.konfig.impl.v1.client.render.KonfigUiAdapter.button;
+import static com.iamkaf.konfig.impl.v1.client.render.KonfigUiAdapter.setVisible;
 
 import com.iamkaf.konfig.api.v1.ImageOptions;
 import com.iamkaf.konfig.impl.v1.client.render.KonfigRenderContext;
@@ -42,7 +43,7 @@ abstract class DecorationRow extends KonfigConfigRow {
     DecorationRow(KonfigRowHost host, EntryRef entry) {
         super(host, entry);
         this.spacer = button(0, 0, 0, 0, text(""), ignored -> {});
-        this.spacer.visible = false;
+        setVisible(this.spacer, false);
         this.spacer.active = false;
     }
 

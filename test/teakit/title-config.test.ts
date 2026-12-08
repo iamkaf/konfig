@@ -210,7 +210,8 @@ async function exerciseFieldset(ctx: TeaKitTestContext, version: string): Promis
     throw new Error("Auto-saving Fieldset screen still exposes Save or Cancel");
   }
   await assertTabRevealsFields(ctx, version);
-  await screen.widgets().activate({ label: "Done" });
+  // From 26.4 a widget ignores mouse clicks while the last input was the keyboard, so press Done with a real click.
+  await screen.widgets().find({ label: "Done" }).click({ release: true });
 
   await ctx.client.waitForScreen(CONFIG_SCREEN, { timeoutMs: 10_000 });
   screen = await scrollToVisibleEntry(ctx, "Sample Rules");

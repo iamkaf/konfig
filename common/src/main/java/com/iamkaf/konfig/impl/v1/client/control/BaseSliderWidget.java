@@ -4,6 +4,7 @@ import org.jetbrains.annotations.ApiStatus;
 
 import static com.iamkaf.konfig.impl.v1.client.screen.KonfigScreenSupport.text;
 
+import com.iamkaf.konfig.impl.v1.client.KonfigMath;
 import com.iamkaf.konfig.impl.v1.client.screen.KonfigScreenMetrics;
 import net.minecraft.client.gui.components.AbstractSliderButton;
 //? if >=1.21.9
@@ -16,7 +17,6 @@ import net.minecraft.client.Minecraft;
 //?}
 //? if >=1.19.4 && <=1.21.8
 import com.mojang.blaze3d.platform.InputConstants;
-import net.minecraft.util.Mth;
 
 @ApiStatus.Internal
 public abstract class BaseSliderWidget extends AbstractSliderButton {
@@ -28,7 +28,7 @@ public abstract class BaseSliderWidget extends AbstractSliderButton {
     }
 
     public final void syncToProgress(double progress) {
-        this.value = Mth.clamp(progress, 0.0D, 1.0D);
+        this.value = KonfigMath.clamp(progress, 0.0D, 1.0D);
         this.updateMessage();
     }
 

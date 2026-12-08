@@ -437,7 +437,15 @@ public final class KonfigConfigScreen extends Screen {
 //?}
 //?}
 
-//? if >=26.1 {
+//? if >=26.4 {
+    @Override
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        KonfigRenderContext context = KonfigRenderContext.of(guiGraphics);
+        this.beginMainScreenRender(context, guiGraphics.mouseX(), guiGraphics.mouseY());
+        super.extractRenderState(guiGraphics);
+        this.renderMainScreenChrome(context, guiGraphics.mouseX(), guiGraphics.mouseY());
+    }
+//?} elif >=26.1 {
     @Override
     public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
         KonfigRenderContext context = KonfigRenderContext.of(guiGraphics);
