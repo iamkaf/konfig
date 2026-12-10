@@ -12,7 +12,9 @@
     "moduleResolution" : "Bundler",
     "noEmit" : true,
     "strict" : true,
-    "target" : "ES2022"
+    "target" : "ES2022",
+    "lib" : [ "ES2022" ],
+    "types" : [ ]
   },
   "include" : [ "test/teakit/**/*.test.ts", "test/teakit-pair/**/*.test.ts" ]
 }
